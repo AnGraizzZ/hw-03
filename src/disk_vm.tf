@@ -6,7 +6,7 @@ resource "yandex_compute_disk" "disks"{
 } 
 
 resource "yandex_compute_instance" "storage" {
- name        = "storage"
+  name        = "storage"
   platform_id = "standard-v3"
   zone        = "ru-central1-a"
 

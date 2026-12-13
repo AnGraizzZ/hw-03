@@ -29,7 +29,7 @@ resource "yandex_compute_instance" "db" {
   name        = each.value.vm_name
   platform_id = "standard-v3"
   zone        = "ru-central1-a"
-
+  hostname    = each.value.vm_name
   resources {
     cores         = each.value.cpu
     memory        = each.value.ram
