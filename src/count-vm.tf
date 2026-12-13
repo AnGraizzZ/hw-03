@@ -4,7 +4,7 @@ resource "yandex_compute_instance" "vm" {
   platform_id = "standard-v3"
   zone        = "ru-central1-a"
   depends_on = [yandex_compute_instance.db]
-
+  hostname = "web-${count.index + 1}"
   resources {
     cores         = 2
     memory        = 2
@@ -29,11 +29,4 @@ resource "yandex_compute_instance" "vm" {
   }
 
   metadata = local.vm_metadata
-}
-
-output "vm_external_ips" {
-  value = {
-    for instance in yandex_compute_instance.vm :
-    instance.name => instance.network_interface[0].nat_ip_address
-  }
 }

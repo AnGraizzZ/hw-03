@@ -7,6 +7,6 @@
 # .tfstate files
 *.tfstate
 *.tfstate.*
-
+*.ini
 # own secret vars store.
 personal.auto.tfvars
